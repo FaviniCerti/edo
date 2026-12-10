@@ -1,4 +1,3 @@
-```markdown
 # Energy Domain Ontology (EDO)
 
 [![License](https://img.shields.io/badge/license-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
@@ -40,7 +39,7 @@ edo/                                   # root repo
  └─ docs/                   # general documentation, explaining structure, standards, etc.
       └─ index.md
 
-````
+```
 
 ## Core Features
 
@@ -55,12 +54,12 @@ edo/                                   # root repo
 1. **Clone the repository**
 
 ```bash
-git clone https://github.com/energy-domain/edo.git
+git clone https://github.com/FaviniCerti/edo.git
 cd edo
-````
+```
 
 2. **Explore the core ontology**
-   The live core is located in `core/energy-domain-ontology.ttl`. Sub-ontologies are under `subontologies/`.
+   The live core is located in `core/energy-domain-ontology.ttl`. Check the selected branch before using domain-specific variants; `transitional/` documents exceptional, non-normative delivery contexts.
 
 3. **Use a Turtle/OWL editor**
    Recommended tools: [Protégé](https://protege.stanford.edu/) or any RDF/Turtle-compatible editor.
@@ -77,9 +76,6 @@ Ensure all ontology updates comply with existing EDO standards and naming conven
 
 ## License
 
-This project is licensed under **Attribution 4.0 International (CC BY 4.0)**. See the [LICENSE](LICENSE) file for details.
+This project is licensed under **Attribution 4.0 International (CC BY 4.0)**. See the [LICENSE](LICENSE.md) file for details.
 
-```
 
-Se você quiser, posso também **remover a seção de Contact** completamente e deixar o README mais enxuto para GitHub. Quer que eu faça isso?
-```
