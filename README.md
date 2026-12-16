@@ -68,6 +68,8 @@ cd edo
 
 The [draft release-integrity utility](tools/release_integrity/README.md) checks staged file inventories and SHA-256 hashes using Python. It has synthetic unit tests and does not constitute an approved release or publish anything.
 
+The [VocBench / Node-RED experiment](tools/vocbench_nodered/README.md) runs read-only mock RDF export and validation through a real local Node-RED runtime. It is not an institutional integration or release approval.
+
 ## Contributing
 
 1. Fork the repository.
