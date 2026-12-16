@@ -1,0 +1,138 @@
+[
+  {
+    "id": "eda0",
+    "type": "tab",
+    "label": "EDO snapshot candidate (mock only)",
+    "disabled": false,
+    "info": "Loopback fixture; never connects to institutional VocBench."
+  },
+  {
+    "id": "eda1",
+    "type": "http in",
+    "z": "eda0",
+    "name": "Candidate export dry-run",
+    "url": "/candidate",
+    "method": "post",
+    "upload": false,
+    "swaggerDoc": "",
+    "x": 160,
+    "y": 100,
+    "wires": [
+      [
+        "eda2"
+      ]
+    ]
+  },
+  {
+    "id": "eda2",
+    "type": "function",
+    "z": "eda0",
+    "name": "Prepare loopback GET",
+    "func": "const port = env.get('EDO_MOCK_PORT');\nif (!/^\\d+$/.test(String(port)) || Number(port) < 1 || Number(port) > 65535) {\n  msg.statusCode = 503; msg.payload = {status:'rejected', reason:'mock-port-not-configured'};\n  return [null,msg];\n}\nmsg.url = 'http://127.0.0.1:' + port + '/fixture/export';\nmsg.method = 'GET'; msg.headers = {Accept:'text/turtle'};\nmsg.followRedirects = false; delete msg.payload;\nreturn [msg,null];",
+    "outputs": 2,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 410,
+    "y": 100,
+    "wires": [
+      [
+        "eda3"
+      ],
+      [
+        "eda5"
+      ]
+    ]
+  },
+  {
+    "id": "eda3",
+    "type": "http request",
+    "z": "eda0",
+    "name": "Read mock RDF export",
+    "method": "use",
+    "ret": "bin",
+    "paytoqs": "ignore",
+    "url": "",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "insecureHTTPParser": false,
+    "authType": "",
+    "senderr": true,
+    "headers": [],
+    "x": 650,
+    "y": 80,
+    "wires": [
+      [
+        "eda4"
+      ]
+    ]
+  },
+  {
+    "id": "eda4",
+    "type": "function",
+    "z": "eda0",
+    "name": "Validate and hash RDF",
+    "func": "const check = global.get('checkCandidate');\ntry {\n  if (msg.statusCode !== 200) throw new Error('upstream-status');\n  const mime = String(msg.headers?.['content-type'] || '').split(';')[0].trim().toLowerCase();\n  if (mime !== 'text/turtle') throw new Error('unexpected-content-type');\n  const candidate = check(msg.payload);\n  msg.statusCode = 200;\n  msg.payload = {status:'candidate-only', ...candidate, approved:false, published:false};\n} catch (e) {\n  msg.statusCode = 502;\n  msg.payload = {status:'rejected', reason:'candidate-validation-failed'};\n}\nmsg.headers = {'Content-Type':'application/json'};\nreturn msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 80,
+    "wires": [
+      [
+        "eda5"
+      ]
+    ]
+  },
+  {
+    "id": "eda5",
+    "type": "http response",
+    "z": "eda0",
+    "name": "Return draft evidence",
+    "statusCode": "",
+    "headers": {},
+    "x": 1130,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "eda6",
+    "type": "catch",
+    "z": "eda0",
+    "name": "Transport failures",
+    "scope": [
+      "eda3"
+    ],
+    "uncaught": false,
+    "x": 660,
+    "y": 170,
+    "wires": [
+      [
+        "eda7"
+      ]
+    ]
+  },
+  {
+    "id": "eda7",
+    "type": "function",
+    "z": "eda0",
+    "name": "Reject safely",
+    "func": "msg.statusCode=502; msg.payload={status:'rejected',reason:'export-transport-failed'};\nmsg.headers={'Content-Type':'application/json'}; return msg;",
+    "outputs": 1,
+    "noerr": 0,
+    "initialize": "",
+    "finalize": "",
+    "libs": [],
+    "x": 900,
+    "y": 170,
+    "wires": [
+      [
+        "eda5"
+      ]
+    ]
+  }
+]
