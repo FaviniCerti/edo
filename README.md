@@ -64,6 +64,10 @@ cd edo
 3. **Use a Turtle/OWL editor**
    Recommended tools: [Protégé](https://protege.stanford.edu/) or any RDF/Turtle-compatible editor.
 
+## Experimental release tooling
+
+The [draft release-integrity utility](tools/release_integrity/README.md) checks staged file inventories and SHA-256 hashes using Python. It has synthetic unit tests and does not constitute an approved release or publish anything.
+
 ## Contributing
 
 1. Fork the repository.
